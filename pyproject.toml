@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "taintedgap"
+version = "0.1.0"
+description = "Pay-equity audit: transparency gap metrics, Oaxaca-Blinder decomposition and a taint screen for biased controls"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "taintedgap contributors" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.12",
+    "statsmodels>=0.14.2",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+taintedgap = "taintedgap.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/taintedgap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Our own numerical warnings fail the suite; a deprecation raised inside a new pandas,
+# statsmodels or numpy release must not turn CI red, so those categories stay warnings.
+filterwarnings = [
+    "error",
+    "default::DeprecationWarning",
+    "default::PendingDeprecationWarning",
+    "default::FutureWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
